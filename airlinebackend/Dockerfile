@@ -1,5 +1,6 @@
-# Stage 1: Build with Java 27
-FROM maven:3.9-eclipse-temurin-27 AS build
+
+# Stage 1: Build using Java 27
+FROM maven:3-eclipse-temurin-27 AS build
 
 WORKDIR /app
 
@@ -8,7 +9,7 @@ COPY src ./src
 
 RUN mvn -B clean package -DskipTests
 
-# Stage 2: Run with Java 27 JRE (no AS build here)
+# Stage 2: Run the application
 FROM eclipse-temurin:27-jre
 
 WORKDIR /app
